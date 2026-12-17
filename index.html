@@ -1,0 +1,1583 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Нахалыч — тамагочи, которого портит забота</title>
+<meta name="description" content="Тамагочи-нахал. Чем лучше уход, тем выше наглость. На сотне он публикует себя сам.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect fill='%231a1412' width='32' height='32' rx='8'/%3E%3Ccircle cx='16' cy='18' r='8' fill='%23d6ff4a'/%3E%3Ccircle cx='12' cy='10' r='3' fill='%23241c18'/%3E%3Ccircle cx='20' cy='10' r='3' fill='%23241c18'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1412;
+    --cream: #f4efe6;
+    --lime: #d6ff4a;
+    --lime-deep: #b6e02a;
+    --pink: #ff5a7a;
+    --plastic: #2a211c;
+    --screen: #14110f;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  button { font: inherit; color: inherit; }
+  button:focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; }
+  ::selection { background: var(--lime); color: var(--ink); }
+  html, body { margin: 0; min-height: 100%; }
+  body {
+    font-family: Manrope, "Avenir Next", "Segoe UI", sans-serif;
+    color: var(--cream);
+    background:
+      radial-gradient(900px 520px at 50% 30%, rgba(214, 255, 74, .14), transparent 60%),
+      radial-gradient(700px 400px at 80% 90%, rgba(255, 90, 122, .08), transparent 55%),
+      #100e0c;
+  }
+  .bg-letters { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+  .bg-letters span {
+    position: absolute;
+    font-family: Unbounded, Manrope, sans-serif;
+    font-weight: 700;
+    font-size: clamp(90px, 14vw, 180px);
+    line-height: 1;
+    color: #fff;
+    opacity: .035;
+    user-select: none;
+  }
+  .bg-letters span:nth-child(1) { top: -20px; left: -10px; }
+  .bg-letters span:nth-child(2) { top: 18%; right: -20px; }
+  .bg-letters span:nth-child(3) { bottom: 8%; left: 4%; }
+  .bg-letters span:nth-child(4) { bottom: -30px; right: 12%; }
+  .bg-letters span:nth-child(5) { top: 42%; left: 8%; font-size: 80px; }
+
+  .wrap {
+    position: relative;
+    z-index: 1;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 36px 22px 56px;
+    display: grid;
+    grid-template-columns: minmax(220px, 1fr) minmax(320px, 420px) minmax(240px, 1fr);
+    gap: 28px;
+    align-items: center;
+  }
+  .intro { padding-right: 8px; }
+  .eyebrow {
+    margin: 0 0 10px;
+    color: var(--lime);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+  }
+  h1 {
+    margin: 0;
+    font-family: Unbounded, Manrope, sans-serif;
+    font-weight: 700;
+    font-size: clamp(46px, 5vw, 72px);
+    line-height: .92;
+    letter-spacing: -0.045em;
+  }
+  .lede {
+    margin: 16px 0 0;
+    max-width: 34ch;
+    font-size: 16.5px;
+    line-height: 1.45;
+    color: rgba(244, 239, 230, .82);
+  }
+  .keys {
+    margin: 18px 0 0;
+    color: rgba(244, 239, 230, .45);
+    font-size: 13px;
+  }
+
+  .device {
+    position: relative;
+    width: min(420px, 100%);
+    justify-self: center;
+    padding: 34px 18px 18px;
+    border-radius: 46px;
+    background:
+      linear-gradient(180deg, #4c3d34 0%, #2a211c 28%, #1a1512 100%);
+    box-shadow:
+      0 30px 70px rgba(0, 0, 0, .45),
+      inset 0 1px 0 rgba(255, 255, 255, .28),
+      inset 0 -10px 18px rgba(0, 0, 0, .35);
+  }
+  .hole {
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    width: 16px;
+    height: 16px;
+    transform: translateX(-50%);
+    border-radius: 50%;
+    background: #0c0a09;
+    box-shadow: inset 0 2px 3px rgba(0, 0, 0, .8), 0 0 0 3px #1a1410;
+  }
+  .screw {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #8a7060, #1a1410 62%);
+  }
+  .screw.a { top: 22px; left: 18px; }
+  .screw.b { top: 22px; right: 18px; }
+  .bezel-label {
+    text-align: center;
+    font-family: Unbounded, Manrope, sans-serif;
+    font-size: 11px;
+    letter-spacing: .28em;
+    color: rgba(244, 239, 230, .7);
+    margin-bottom: 8px;
+  }
+  .leds {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+  .leds i {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #1a1410;
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, .6);
+  }
+  .leds i.on { background: var(--lime); box-shadow: 0 0 8px rgba(214, 255, 74, .8); }
+  .leds i.on.hot { background: var(--pink); box-shadow: 0 0 8px rgba(255, 90, 122, .85); }
+
+  .screen {
+    position: relative;
+    min-height: 452px;
+    padding: 14px 14px 12px;
+    border-radius: 28px;
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, .03), transparent 30%),
+      var(--screen);
+    box-shadow: inset 0 0 0 3px #0a0908, inset 0 18px 30px rgba(0, 0, 0, .35);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    overflow: hidden;
+  }
+  .screen::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: repeating-linear-gradient(
+      to bottom,
+      rgba(255, 255, 255, .025),
+      rgba(255, 255, 255, .025) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+    border-radius: inherit;
+  }
+  .screen.shaking { animation: screenShake .09s linear infinite; }
+  @keyframes screenShake {
+    25% { transform: translate(-1px, 0); }
+    50% { transform: translate(1px, -1px); }
+    75% { transform: translate(-1px, 1px); }
+  }
+
+  .bars { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 6px; }
+  .bar-top, .mini-top {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: rgba(244, 239, 230, .62);
+  }
+  .track {
+    height: 8px;
+    border-radius: 99px;
+    background: #2a2622;
+    overflow: hidden;
+  }
+  .fill { height: 100%; width: 0; border-radius: inherit; transition: width .25s ease; }
+  .fill.aud { background: linear-gradient(90deg, var(--lime), var(--pink)); }
+  .fill.hunger { background: #ffb020; }
+  .fill.hunger.low { background: #ff5a4a; }
+  .fill.energy { background: #8eb6ff; }
+  .minis { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .warn {
+    margin: 0;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--lime);
+  }
+  .warn.bad { color: #ffb020; }
+
+  .stage { position: relative; z-index: 1; flex: 1; min-height: 250px; display: flex; }
+  .pet-panel, .wrap-panel {
+    width: 100%;
+    min-height: 250px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .pet-panel { position: relative; overflow: hidden; flex-direction: column; justify-content: flex-end; }
+  .shadow {
+    order: 2;
+    width: 120px;
+    height: 14px;
+    margin-top: -10px;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, .38);
+  }
+  .pet { width: 248px; height: 268px; order: 1; }
+  .pet-svg { width: 100%; height: 100%; overflow: visible; }
+  .pet.idle .tail, .pet.smug .tail { transform-box: fill-box; transform-origin: 80% 80%; animation: wag 1.5s ease-in-out infinite; }
+  .pet.idle, .pet.smug { animation: bob 2.6s ease-in-out infinite; }
+  .pet.petting { transform: scale(1.05, .9) translateY(8px); }
+  .pet.eat { transform: rotate(-4deg) translateY(2px); }
+  .pet.scream { animation: shake .08s linear infinite; }
+  .pet.away { animation: none; transform: translateX(130%); opacity: 0; transition: transform .45s ease, opacity .45s ease; }
+  @keyframes bob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+  }
+  @keyframes wag {
+    0%, 100% { transform: rotate(8deg); }
+    50% { transform: rotate(-10deg); }
+  }
+  @keyframes shake {
+    25% { transform: translate(-2px, 1px) rotate(-2deg); }
+    50% { transform: translate(2px, -1px) rotate(2deg); }
+    75% { transform: translate(-1px, 0) rotate(-1deg); }
+  }
+  .pet .eyesShut,
+  .pet .eyesWide,
+  .pet .glasses,
+  .pet .mouthEat,
+  .pet .mouthScream,
+  .pet .laptop,
+  .pet .cookie { display: none; }
+  .pet.blink .eyesHalf,
+  .pet.petting .eyesHalf,
+  .pet.scream .eyesHalf,
+  .pet.smug .eyesHalf,
+  .pet.work .eyesHalf { display: none; }
+  .pet.blink .eyesShut,
+  .pet.petting .eyesShut,
+  .pet.work .eyesShut { display: inline; }
+  .pet.scream .eyesWide { display: inline; }
+  .pet.scream .mouthSmirk { display: none; }
+  .pet.scream .mouthScream { display: inline; }
+  .pet.eat .mouthSmirk { display: none; }
+  .pet.eat .mouthEat { display: inline; }
+  .pet.eat .cookie { display: inline; }
+  .pet.smug .glasses { display: inline; }
+  .pet.work .laptop { display: inline; }
+  .pet.petting .blush { opacity: 1; }
+
+  .cushion {
+    position: absolute;
+    inset: auto 0 24px;
+    text-align: center;
+    color: rgba(244, 239, 230, .78);
+    font-size: 14px;
+    line-height: 1.35;
+  }
+  .pillow {
+    width: 120px;
+    height: 28px;
+    margin: 0 auto 10px;
+    border-radius: 50%;
+    background: #3a2e28;
+    box-shadow: inset 0 -6px 0 #241c18;
+  }
+
+  .wrap-panel { align-content: center; }
+  .wrap-title {
+    margin: 0 0 10px;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .wrap-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 46px);
+    gap: 7px;
+  }
+  .bubble {
+    width: 46px;
+    height: 46px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    cursor: pointer;
+    background:
+      radial-gradient(circle at 34% 30%, rgba(255, 255, 255, .95) 0 4px, transparent 5px),
+      radial-gradient(circle at 50% 45%, #e7f6ff 0%, #8ec8ef 58%, #4f93c4 100%);
+    box-shadow: inset 0 -5px 6px rgba(20, 50, 80, .25), 0 3px 0 #2f6f9a;
+  }
+  .bubble:active { transform: scale(.94); }
+  .bubble.popped {
+    background: #243038;
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, .45);
+    cursor: default;
+  }
+
+  .speech {
+    position: relative;
+    z-index: 1;
+    margin: 0;
+    min-height: 72px;
+    padding: 10px 12px;
+    border-radius: 16px;
+    background: var(--cream);
+    color: var(--ink);
+    font-size: 14.5px;
+    font-weight: 600;
+    line-height: 1.35;
+    white-space: pre-line;
+  }
+  .speech::before {
+    content: "";
+    position: absolute;
+    top: -7px;
+    left: 26px;
+    border-width: 0 8px 8px;
+    border-style: solid;
+    border-color: transparent transparent var(--cream);
+  }
+  .wait, .open-ad {
+    position: relative;
+    z-index: 1;
+    border: 0;
+    border-radius: 999px;
+    padding: 8px 12px;
+    background: var(--lime);
+    color: var(--ink);
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  .grill {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    margin: 10px 0 12px;
+  }
+  .grill i {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #120e0c;
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, .15);
+  }
+  .controls {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .btn {
+    border: 0;
+    border-radius: 16px;
+    padding: 13px 8px 12px;
+    background: var(--cream);
+    color: var(--ink);
+    font-weight: 800;
+    font-size: 15px;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #0c0a09;
+  }
+  .btn small {
+    display: block;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    opacity: .55;
+    margin-bottom: 2px;
+  }
+  .btn:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 #0c0a09; }
+  .btn.scream { background: var(--lime); touch-action: none; user-select: none; }
+  .btn.hot { background: #edff8a; }
+  .btn:disabled { opacity: .4; cursor: default; }
+  .mode {
+    width: 100%;
+    margin-top: 10px;
+    border-radius: 14px;
+    border: 1.5px solid rgba(244, 239, 230, .22);
+    background: transparent;
+    color: var(--cream);
+    padding: 10px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .mode.on { background: var(--lime); color: var(--ink); border-color: transparent; }
+
+  .side {
+    background: var(--cream);
+    color: var(--ink);
+    border-radius: 28px;
+    padding: 20px 18px 16px;
+  }
+  .side h2 {
+    margin: 0;
+    font-family: Unbounded, Manrope, sans-serif;
+    font-size: 18px;
+    letter-spacing: -0.03em;
+  }
+  .side .sub { margin: 6px 0 0; color: #6d645c; font-size: 13px; }
+  .quests { list-style: none; margin: 12px 0; padding: 0; }
+  .quests li {
+    display: grid;
+    grid-template-columns: 16px 1fr auto;
+    gap: 8px;
+    align-items: center;
+    padding: 9px 0;
+    border-top: 1px solid rgba(26, 20, 18, .1);
+    font-size: 14px;
+    font-weight: 650;
+  }
+  .quests em { font-style: normal; font-weight: 600; color: #6d645c; font-size: 12px; }
+  .box {
+    width: 14px;
+    height: 14px;
+    border: 2px solid var(--ink);
+    border-radius: 4px;
+  }
+  .quests li.done .box { background: var(--lime); }
+  .quests li.done span { text-decoration: line-through; text-decoration-thickness: 1.5px; }
+  .all-done {
+    margin: 0 0 10px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: var(--lime);
+    font-weight: 800;
+    font-size: 14px;
+    line-height: 1.35;
+  }
+  .side-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  .ghost {
+    border: 1.5px solid var(--ink);
+    background: transparent;
+    border-radius: 999px;
+    padding: 8px 12px;
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+  }
+  .ghost:hover { background: #fff; }
+  .host-hint { margin: 10px 0 0; color: #6d645c; font-size: 12px; line-height: 1.4; }
+  .gain {
+    position: absolute;
+    right: 2px;
+    top: 16px;
+    color: var(--pink);
+    font-weight: 800;
+    font-size: 13px;
+    animation: rise .7s ease forwards;
+    pointer-events: none;
+    z-index: 2;
+  }
+  @keyframes rise { to { transform: translateY(-14px); opacity: 0; } }
+
+  .overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    overflow: auto;
+    display: grid;
+    place-items: center;
+    padding: 24px 14px;
+    background: rgba(10, 8, 6, .72);
+    backdrop-filter: blur(6px);
+  }
+  .overlay-kicker {
+    margin: 0 0 8px;
+    text-align: center;
+    color: var(--lime);
+    font-weight: 800;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    font-size: 12px;
+  }
+  .ad, .letter {
+    width: min(760px, 100%);
+  }
+  .ad {
+    background: #fff;
+    color: #0a0a0a;
+    border-radius: 20px;
+    padding: 18px;
+    box-shadow: 0 24px 80px rgba(0, 0, 0, .35);
+  }
+  .crumbs { margin: 0 0 12px; color: #767676; font-size: 13px; }
+  .ad-grid { display: grid; grid-template-columns: 240px 1fr; gap: 18px; align-items: start; }
+  .ad-photo {
+    background: #f2f1f0;
+    border-radius: 12px;
+    min-height: 240px;
+    display: grid;
+    place-items: center;
+    position: relative;
+  }
+  .ad-photo .pet { width: 180px; height: 200px; }
+  .photo-cap {
+    position: absolute;
+    left: 10px;
+    bottom: 8px;
+    margin: 0;
+    font-size: 11px;
+    color: #767676;
+  }
+  .ad h2 {
+    margin: 0;
+    font-family: Unbounded, Manrope, sans-serif;
+    font-size: 26px;
+    letter-spacing: -0.04em;
+    line-height: 1.05;
+  }
+  .ad-price {
+    margin: 10px 0 0;
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+  }
+  .ad-pub { margin: 6px 0 0; color: #02b54a; font-weight: 700; font-size: 14px; }
+  .ad-delivery {
+    margin: 12px 0 0;
+    padding: 12px;
+    border-radius: 12px;
+    background: #f2f1f0;
+    color: #767676;
+    text-align: center;
+    font-weight: 700;
+  }
+  .ad-note { margin: 8px 0 0; color: #767676; font-size: 13px; }
+  .specs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 14px; margin: 14px 0; }
+  .specs div { display: flex; flex-direction: column; gap: 2px; }
+  .specs dt { color: #767676; font-size: 12px; }
+  .specs dd { margin: 0; font-weight: 700; }
+  .about { margin: 0 0 4px; font-size: 18px; }
+  .ad-desc { margin: 0; line-height: 1.45; }
+  .seller-label { margin: 14px 0 0; font-weight: 800; }
+  .seller-type { margin: 2px 0 0; }
+  .seller-sub { margin: 0; color: #767676; font-size: 13px; }
+  .ad-actions { display: flex; gap: 8px; margin-top: 12px; }
+  .ad-actions button, .fold {
+    border: 0;
+    background: #f2f1f0;
+    color: #0a0a0a;
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .ad-actions button { flex: 1; }
+  .reply {
+    margin: 10px 0 0;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: #f6ffe0;
+    font-weight: 700;
+  }
+  .fold { display: block; margin: 12px auto 0; }
+
+  .letter {
+    width: min(420px, 100%);
+    background: var(--cream);
+    color: var(--ink);
+    border-radius: 24px;
+    padding: 22px 20px 18px;
+    transform: rotate(-1deg);
+    box-shadow: 0 24px 80px rgba(0, 0, 0, .35);
+  }
+  .letter .kicker {
+    margin: 0;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: #8a4038;
+  }
+  .letter h2 {
+    margin: 8px 0 0;
+    font-family: Unbounded, Manrope, sans-serif;
+    font-size: 28px;
+    letter-spacing: -0.04em;
+    line-height: 1;
+  }
+  .letter ul { margin: 14px 0; padding-left: 18px; line-height: 1.45; }
+  .letter-actions { display: flex; flex-direction: column; gap: 8px; }
+  .letter-actions button {
+    border-radius: 14px;
+    padding: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    border: 0;
+  }
+  #accept { background: var(--ink); color: var(--cream); }
+  #reject { background: transparent; border: 1.5px solid var(--ink); }
+
+  @media (max-width: 980px) {
+    .wrap {
+      grid-template-columns: minmax(0, 440px);
+      justify-content: center;
+      padding-top: 22px;
+    }
+    .intro, .side { max-width: 440px; }
+    .keys { display: none; }
+    .lede { max-width: none; }
+  }
+  @media (max-width: 700px) {
+    .ad-grid { grid-template-columns: 1fr; }
+    h1 { font-size: 48px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pet, .tail, .screen.shaking, .gain { animation: none !important; }
+    .pet { transition: none; }
+  }
+</style>
+</head>
+<body>
+<div class="bg-letters" aria-hidden="true"><span>А</span><span>А</span><span>А</span><span>А</span><span>а</span></div>
+<div class="wrap">
+  <header class="intro">
+    <p class="eyebrow">новогодний прикол</p>
+    <h1>Нахалыч</h1>
+    <p class="lede">Тамагочи, которого портит забота. Кормишь, гладишь, орёшь вместе с ним — наглость растёт. На сотне он публикует себя сам. Забудешь покормить — уйдёт на собес.</p>
+    <p class="keys">1 корм · 2 гладь · 3 работа · пробел — ор</p>
+  </header>
+
+  <main class="device">
+    <div class="hole" aria-hidden="true"></div>
+    <div class="screw a" aria-hidden="true"></div>
+    <div class="screw b" aria-hidden="true"></div>
+    <div class="bezel-label">НАХАЛЫЧ</div>
+    <div class="leds" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <section class="screen" id="screen" aria-label="экран тамагочи">
+      <div class="bars">
+        <div class="bar-top"><span>наглость</span><span id="audPct">0%</span></div>
+        <div class="track" id="audTrack"><div class="fill aud" id="audFill"></div></div>
+        <div class="minis">
+          <div>
+            <div class="mini-top"><span>сытость</span><span id="hungerPct"></span></div>
+            <div class="track"><div class="fill hunger" id="hungerFill"></div></div>
+          </div>
+          <div>
+            <div class="mini-top"><span>бодрость</span><span id="energyPct"></span></div>
+            <div class="track"><div class="fill energy" id="energyFill"></div></div>
+          </div>
+        </div>
+        <p class="warn" id="warn" hidden></p>
+      </div>
+      <div class="stage">
+        <div class="pet-panel" id="petPanel">
+          <div class="shadow" id="shadow"></div>
+          <div class="pet idle" id="pet"></div>
+          <div class="cushion" id="cushion" hidden>
+            <div class="pillow"></div>
+            <p>ушёл на собес.<br>худи не оставил.</p>
+          </div>
+        </div>
+        <div class="wrap-panel" id="wrapPanel" hidden>
+          <div>
+            <p class="wrap-title" id="wrapTitle">Лопнуто: 0 из 25</p>
+            <div class="wrap-grid" id="wrapGrid"></div>
+          </div>
+        </div>
+      </div>
+      <p class="speech" id="speech" aria-live="polite"></p>
+      <button class="wait" id="waitBtn" type="button" hidden>ждать у лифта</button>
+      <button class="open-ad" id="openAd" type="button" hidden>открыть объявление</button>
+    </section>
+    <div class="grill" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="controls">
+      <button class="btn" id="feedBtn" type="button"><small>сытость</small>покормить</button>
+      <button class="btn" id="petBtn" type="button"><small>характер</small>погладить</button>
+      <button class="btn scream" id="screamBtn" type="button" title="зажми и не отпускай"><small>зажать</small><span class="scream-label">поорать</span></button>
+      <button class="btn" id="workBtn" type="button"><small>поток</small>поработать</button>
+    </div>
+    <button class="mode" id="modeBtn" type="button">лопать пупырку</button>
+  </main>
+
+  <aside class="side">
+    <h2>Бэклог декабря</h2>
+    <p class="sub">Пять дел. Он закроет их с характером.</p>
+    <ol class="quests" id="quests">
+      <li data-q="scream"><i class="box"></i><span>Проораться</span><em id="qScream">ещё не орал</em></li>
+      <li data-q="bubbles"><i class="box"></i><span>Полопать пупырку</span><em id="qBubbles">0 из 25</em></li>
+      <li data-q="pet"><i class="box"></i><span>Погладить</span><em id="qPet">0 из 8</em></li>
+      <li data-q="work"><i class="box"></i><span>Поработать в потоке</span><em id="qWork">0 из 3</em></li>
+      <li data-q="list"><i class="box"></i><span>Выйти в выдачу</span><em id="qList">наглость 0%</em></li>
+    </ol>
+    <p class="all-done" id="allDone" hidden>Бэклог закрыт. Можно звать коллег — пусть тоже пострадают.</p>
+    <div class="side-actions">
+      <button class="ghost" id="copyBtn" type="button">скопировать итог</button>
+      <button class="ghost" id="muteBtn" type="button" aria-pressed="false">звук</button>
+      <button class="ghost" id="resetBtn" type="button">завести заново</button>
+    </div>
+    <p class="host-hint" id="hostHint" hidden>Сейчас это файл на компьютере. Боту нужна ссылка из интернета — скажи, и выложим страницу.</p>
+  </aside>
+</div>
+
+<div class="overlay" id="offer" hidden>
+  <article class="letter">
+    <p class="kicker">входящее · не увольнять</p>
+    <h2>оффер от нахалыча</h2>
+    <ul>
+      <li>печеньки без лимита, салат не предлагать</li>
+      <li>худи остаётся при нём. это не обсуждается</li>
+      <li>гладить только по запросу. запрос он не пришлёт</li>
+    </ul>
+    <div class="letter-actions">
+      <button id="accept" type="button">принять условия</button>
+      <button id="reject" type="button">пусть публикует себя</button>
+    </div>
+  </article>
+</div>
+
+<div class="overlay" id="ad" hidden>
+  <div>
+    <p class="overlay-kicker">он выложил себя сам</p>
+    <article class="ad">
+      <p class="crumbs">Животные · Отдам даром · Декабрь</p>
+      <div class="ad-grid">
+        <div class="ad-photo">
+          <div class="pet smug" id="petAd"></div>
+          <p class="photo-cap">фото продавца. снимал себя сам</p>
+        </div>
+        <div>
+          <h2 id="adTitle">Нахал, почти ручной</h2>
+          <p class="ad-price">0 ₽</p>
+          <p class="ad-pub">Опубликовано · только что · 1 просмотр</p>
+          <div class="ad-delivery">Доставка недоступна</div>
+          <p class="ad-note" id="adNote">Самовывоз. Торг уместен, но он не согласен.</p>
+          <dl class="specs">
+            <div><dt>Порода</dt><dd>нахал</dd></div>
+            <div><dt>Характер</dt><dd>золотой*</dd></div>
+            <div><dt>Самовывоз</dt><dd>да</dd></div>
+            <div><dt>Торг</dt><dd>не согласен</dd></div>
+          </dl>
+          <p class="fine" style="margin:0 0 10px;color:#767676;font-size:12px">*со слов продавца</p>
+          <h3 class="about">О нахале</h3>
+          <p class="ad-desc" id="adDesc"></p>
+          <p class="seller-label">Продавец</p>
+          <p class="seller-type">Частное лицо</p>
+          <p class="seller-sub">Нахалыч · отвечает, когда печенька</p>
+          <div class="ad-actions">
+            <button id="phoneBtn" type="button">Показать телефон</button>
+            <button id="writeBtn" type="button">Написать</button>
+          </div>
+          <p class="reply" id="reply" hidden></p>
+        </div>
+      </div>
+      <button class="fold" id="foldBtn" type="button">свернуть объявление</button>
+    </article>
+  </div>
+</div>
+
+<script>
+const SAVE_KEY = "nakhalych-save-v1";
+const MUTE_KEY = "nakhalych-mute-v2";
+
+const LINES = {
+  hi: "ну привет. кормить будешь или опять «я на созвоне»?",
+  feed: [
+    "ну наконец-то. и это ты называешь обедом?",
+    "печенька принята. благодарности не будет.",
+    "ем, чтобы ты отстал. стратегия рабочая.",
+    "оливье? в декабре? предсказуемо. давай ещё.",
+    "кофе — это еда. я так решил."
+  ],
+  feedLow: [
+    "ну наконец-то. резюме уже было открыто.",
+    "голодный я добрее. шутка. нет, не добрее.",
+    "кормишь на пороге собеса. хитрый. уважаю."
+  ],
+  overfeed: [
+    "я сыт. значит, можно капризничать официально.",
+    "ты меня балуешь. я это оформлю документально.",
+    "ещё одна печенька, и я вырасту в проблему.",
+    "хватит. клади рядом, я потом."
+  ],
+  pet: [
+    "руки убери. …ладно, ещё раз.",
+    "гладишь как человек, который боится кота. продолжай.",
+    "я не мурчу. это вентилятор.",
+    "бугагаша гладится молча. я — за печеньку.",
+    "ещё раз — и я выставлю счёт.",
+    "ладно. это было приемлемо. никому не говори.",
+    "гладь карман. там самооценка."
+  ],
+  petFourth: [
+    "сам пришёл гладить. кто тут питомец?",
+    "я разрешил. запиши себе это в плюс.",
+    "так. это уже привязанность. мне не нравится. ещё."
+  ],
+  work: [
+    "коммит «фикс». что фиксил — не скажу.",
+    "митинг перенёс. на никогда.",
+    "в потоке. неси кофе и не смотри в экран.",
+    "навайбкодил полкнопки. устал. этого хватит.",
+    "статус зелёный. совесть тоже. почти."
+  ],
+  workNo: [
+    "я в потоке. поток — это я не работаю.",
+    "кофе кончился, значит, день кончился.",
+    "открой ноут сам. я занят характером."
+  ],
+  idle: [
+    "декабрь. я официально в отпуске от благодарности.",
+    "если скажешь «ну милашка», уйду в отказ.",
+    "напряжение под два миллиона. и это только характер.",
+    "пупырку без меня лопаешь? жестоко.",
+    "я не злюсь. я просто в форме."
+  ],
+  hungry: [
+    "желудок подал тикет. приоритет — блокер.",
+    "ещё немного, и я уйду туда, где кормят.",
+    "вакансии сами себя не посмотрят. а я посмотрю."
+  ],
+  listed: [
+    "поздно. я уже в выдаче.",
+    "кормёжка поднимает просмотры. так и запишем.",
+    "гладь аккуратно, у меня теперь карточка.",
+    "работать? я между публикацией и самовывозом."
+  ],
+  away: "его нет. он на собесе, не на кухне."
+};
+
+const $ = (id) => document.getElementById(id);
+const speechEl = $("speech");
+const screenEl = $("screen");
+const screamBtn = $("screamBtn");
+
+function fresh() {
+  return {
+    hunger: 64,
+    energy: 78,
+    audacity: 16,
+    pets: 0,
+    feeds: 0,
+    works: 0,
+    maxDb: 0,
+    popped: 0,
+    bubbles: Array(25).fill(false),
+    bubbleBonus: false,
+    listed: false,
+    reason: "care",
+    mood: "idle",
+    speech: LINES.hi,
+    mode: "pet",
+    screaming: false,
+    screamStart: 0,
+    liveDb: 0,
+    lastInteract: Date.now(),
+    lastMutter: Date.now(),
+    lastLine: "",
+    listingQueued: false,
+    at: Date.now()
+  };
+}
+
+let state = fresh();
+
+function petMarkup() {
+  return `<svg class="pet-svg" viewBox="0 0 200 230" aria-hidden="true">
+    <path class="tail" d="M58 168 C18 162 16 118 46 112" fill="none" stroke="#241c18" stroke-width="8" stroke-linecap="round"/>
+    <circle cx="100" cy="104" r="56" fill="#c6ef3a" stroke="#1a1412" stroke-width="3"/>
+    <rect x="48" y="138" width="104" height="66" rx="32" fill="#c6ef3a" stroke="#1a1412" stroke-width="3"/>
+    <ellipse cx="74" cy="204" rx="18" ry="11" fill="#241c18"/>
+    <ellipse cx="128" cy="204" rx="18" ry="11" fill="#241c18"/>
+    <polygon points="56,92 74,26 102,78" fill="#241c18" stroke="#1a1412" stroke-width="3" stroke-linejoin="round"/>
+    <polygon points="68,84 78,46 96,78" fill="#ff9d8c"/>
+    <polygon points="144,92 126,26 98,78" fill="#241c18" stroke="#1a1412" stroke-width="3" stroke-linejoin="round"/>
+    <polygon points="132,84 122,46 104,78" fill="#ff9d8c"/>
+    <circle cx="100" cy="104" r="40" fill="#f6d3b4" stroke="#1a1412" stroke-width="3"/>
+    <ellipse class="blush" cx="66" cy="118" rx="8" ry="5" fill="#ff8d7a" opacity=".8"/>
+    <ellipse class="blush" cx="134" cy="118" rx="8" ry="5" fill="#ff8d7a" opacity=".8"/>
+    <path d="M70 90 Q82 84 94 93" fill="none" stroke="#1a1412" stroke-width="3" stroke-linecap="round"/>
+    <path d="M106 94 Q120 80 132 90" fill="none" stroke="#1a1412" stroke-width="3" stroke-linecap="round"/>
+    <g class="eyesHalf">
+      <ellipse cx="84" cy="108" rx="9" ry="10" fill="#1a1412"/>
+      <ellipse cx="116" cy="108" rx="9" ry="10" fill="#1a1412"/>
+      <circle cx="87" cy="106" r="2.2" fill="#fff6ea"/>
+      <circle cx="119" cy="106" r="2.2" fill="#fff6ea"/>
+      <ellipse cx="84" cy="97" rx="12" ry="7" fill="#f6d3b4"/>
+      <ellipse cx="116" cy="97" rx="12" ry="7" fill="#f6d3b4"/>
+    </g>
+    <g class="eyesShut">
+      <path d="M74 106 Q84 98 94 106" fill="none" stroke="#1a1412" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M106 106 Q116 98 126 106" fill="none" stroke="#1a1412" stroke-width="3.5" stroke-linecap="round"/>
+    </g>
+    <g class="eyesWide">
+      <circle cx="84" cy="106" r="11" fill="#fff6ea" stroke="#1a1412" stroke-width="2"/>
+      <circle cx="116" cy="106" r="11" fill="#fff6ea" stroke="#1a1412" stroke-width="2"/>
+      <circle cx="86" cy="107" r="5.5" fill="#1a1412"/>
+      <circle cx="118" cy="107" r="5.5" fill="#1a1412"/>
+      <circle cx="88" cy="105" r="2" fill="#fff"/>
+      <circle cx="120" cy="105" r="2" fill="#fff"/>
+    </g>
+    <g class="glasses">
+      <rect x="66" y="98" width="28" height="16" rx="6" fill="#1a1412"/>
+      <rect x="106" y="98" width="28" height="16" rx="6" fill="#1a1412"/>
+      <rect x="92" y="104" width="16" height="3" fill="#1a1412"/>
+      <rect x="70" y="102" width="18" height="5" rx="2" fill="#d6ff4a"/>
+      <rect x="110" y="102" width="18" height="5" rx="2" fill="#d6ff4a"/>
+    </g>
+    <ellipse cx="100" cy="118" rx="5" ry="3.4" fill="#ef9b86"/>
+    <path class="mouthSmirk" d="M86 128 Q100 136 116 124" fill="none" stroke="#1a1412" stroke-width="3" stroke-linecap="round"/>
+    <g class="mouthEat">
+      <ellipse cx="102" cy="130" rx="9" ry="7" fill="#1a1412"/>
+      <rect x="98" y="124" width="5" height="4" rx="1" fill="#fff6ea"/>
+    </g>
+    <g class="mouthScream">
+      <ellipse cx="100" cy="132" rx="16" ry="13" fill="#1a1412"/>
+      <ellipse cx="100" cy="138" rx="8" ry="5" fill="#ff6b8a"/>
+    </g>
+    <rect x="68" y="168" width="64" height="24" rx="8" fill="#add428" stroke="#1a1412" stroke-width="2.5"/>
+    <line x1="90" y1="158" x2="86" y2="176" stroke="#fff6ea" stroke-width="2"/>
+    <circle cx="86" cy="178" r="2.4" fill="#fff6ea"/>
+    <line x1="110" y1="158" x2="114" y2="176" stroke="#fff6ea" stroke-width="2"/>
+    <circle cx="114" cy="178" r="2.4" fill="#fff6ea"/>
+    <g transform="rotate(-8 146 162)">
+      <rect x="132" y="152" width="28" height="18" rx="4" fill="#fff6ea" stroke="#1a1412" stroke-width="2"/>
+      <text x="146" y="165" text-anchor="middle" font-size="10" font-weight="700" fill="#1a1412" font-family="Manrope, sans-serif">НХ</text>
+    </g>
+    <g class="laptop">
+      <rect x="56" y="162" width="88" height="50" rx="6" fill="#241c18"/>
+      <rect x="62" y="168" width="76" height="34" rx="3" fill="#d6ff4a"/>
+      <rect x="70" y="176" width="36" height="3" fill="#1a1412"/>
+      <rect x="70" y="183" width="22" height="3" fill="#1a1412"/>
+      <rect x="70" y="190" width="40" height="3" fill="#1a1412"/>
+    </g>
+    <g class="cookie">
+      <circle cx="142" cy="124" r="13" fill="#e2a04a" stroke="#1a1412" stroke-width="2"/>
+      <circle cx="136" cy="120" r="1.7" fill="#6b3e1f"/>
+      <circle cx="146" cy="126" r="1.7" fill="#6b3e1f"/>
+      <circle cx="138" cy="128" r="1.5" fill="#6b3e1f"/>
+    </g>
+  </svg>`;
+}
+
+function pick(pool) {
+  if (!pool || !pool.length) return "";
+  let line = pool[Math.floor(Math.random() * pool.length)];
+  if (pool.length > 1 && line === state.lastLine) {
+    line = pool[(pool.indexOf(line) + 1) % pool.length];
+  }
+  state.lastLine = line;
+  return line;
+}
+function say(pool) { state.speech = pick(pool); }
+
+function formatDb(n) {
+  return (Math.round(n * 10) / 10).toFixed(1).replace(".", ",");
+}
+function verdict(db) {
+  if (db < 15) return "это был вздох. кофемашина даже не включилась.";
+  if (db < 35) return "чайник. вскипел и сделал вид, что так и надо.";
+  if (db < 57) return "кофемашина набирает воздух. ещё чуть-чуть.";
+  if (db < 80) return "кофемашина на последнем издыхании, которая пытается хоть что-то сварить.";
+  if (db < 100) return "стендап в переговорке. соседи обновили резюме.";
+  return "сирена конца декабря. остаточное напряжение покинуло организм.";
+}
+
+const audio = {
+  ctx: null,
+  scream: null,
+  noiseBuf: null,
+  muted: localStorage.getItem(MUTE_KEY) === "1",
+  ensure() {
+    if (this.muted) return null;
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    if (!this.ctx) this.ctx = new AC();
+    if (this.ctx.state === "suspended") this.ctx.resume();
+    return this.ctx;
+  },
+  burst(dur) {
+    const ctx = this.ensure();
+    if (!ctx) return null;
+    if (!this.noiseBuf) {
+      const len = Math.floor(ctx.sampleRate * 0.4);
+      const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+      const data = buf.getChannelData(0);
+      for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+      this.noiseBuf = buf;
+    }
+    const src = ctx.createBufferSource();
+    src.buffer = this.noiseBuf;
+    src.loop = true;
+    const g = ctx.createGain();
+    g.gain.value = 0.0001;
+    return { src, g, dur };
+  },
+  tone(freq, dur, type, gain, slide) {
+    const ctx = this.ensure();
+    if (!ctx) return;
+    const o = ctx.createOscillator();
+    const g = ctx.createGain();
+    o.type = type || "square";
+    o.frequency.value = freq;
+    if (slide) o.frequency.exponentialRampToValueAtTime(Math.max(40, slide), ctx.currentTime + dur);
+    g.gain.setValueAtTime(gain || 0.06, ctx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + dur);
+    o.connect(g); g.connect(ctx.destination);
+    o.start();
+    o.stop(ctx.currentTime + dur + 0.02);
+  },
+  eat() {
+    this.tone(210, 0.09, "square", 0.07, 90);
+    setTimeout(() => this.tone(160, 0.12, "triangle", 0.08, 70), 100);
+  },
+  pet() {
+    this.tone(620, 0.14, "sine", 0.07);
+    setTimeout(() => this.tone(840, 0.12, "sine", 0.045), 80);
+  },
+  work() {
+    [0, 75, 140].forEach((t, i) => setTimeout(() => this.tone(220 + i * 50, 0.045, "square", 0.05), t));
+  },
+  pop(i) {
+    this.tone(320 + (i || 0) * 28, 0.1, "sine", 0.09, 140);
+    const ctx = this.ensure();
+    const noise = this.burst(0.06);
+    if (!ctx || !noise) return;
+    const filter = ctx.createBiquadFilter();
+    filter.type = "bandpass";
+    filter.frequency.value = 1400;
+    noise.g.gain.setValueAtTime(0.08, ctx.currentTime);
+    noise.g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.06);
+    noise.src.connect(filter); filter.connect(noise.g); noise.g.connect(ctx.destination);
+    noise.src.start();
+    noise.src.stop(ctx.currentTime + 0.07);
+  },
+  jingle() {
+    [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => this.tone(f, 0.16, "square", 0.06), i * 100));
+  },
+  startScream() {
+    const ctx = this.ensure();
+    if (!ctx || this.scream) return;
+    const o = ctx.createOscillator();
+    const g = ctx.createGain();
+    o.type = "sawtooth";
+    o.frequency.value = 120;
+    g.gain.setValueAtTime(0.045, ctx.currentTime);
+    o.connect(g); g.connect(ctx.destination);
+    o.start();
+    const noise = this.burst(1);
+    let n = null;
+    let ng = null;
+    if (noise) {
+      const filter = ctx.createBiquadFilter();
+      filter.type = "highpass";
+      filter.frequency.value = 700;
+      ng = noise.g;
+      ng.gain.setValueAtTime(0.03, ctx.currentTime);
+      noise.src.connect(filter); filter.connect(ng); ng.connect(ctx.destination);
+      noise.src.start();
+      n = noise.src;
+    }
+    this.scream = { o, g, n, ng };
+  },
+  setScreamPitch(db) {
+    if (!this.scream || !this.ctx) return;
+    const t = this.ctx.currentTime;
+    const amount = Math.min(db, 120) / 120;
+    this.scream.o.frequency.setTargetAtTime(110 + amount * 520, t, 0.04);
+    this.scream.g.gain.setTargetAtTime(0.04 + amount * 0.08, t, 0.05);
+    if (this.scream.ng) this.scream.ng.gain.setTargetAtTime(0.02 + amount * 0.06, t, 0.05);
+  },
+  stopScream() {
+    if (!this.scream || !this.ctx) { this.scream = null; return; }
+    const { o, n, g, ng } = this.scream;
+    const t = this.ctx.currentTime;
+    try {
+      g.gain.cancelScheduledValues(t);
+      g.gain.setValueAtTime(Math.max(g.gain.value, 0.0001), t);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.09);
+      o.stop(t + 0.1);
+      if (ng) {
+        ng.gain.cancelScheduledValues(t);
+        ng.gain.setValueAtTime(Math.max(ng.gain.value, 0.0001), t);
+        ng.gain.exponentialRampToValueAtTime(0.0001, t + 0.08);
+      }
+      if (n) n.stop(t + 0.1);
+    } catch (e) {}
+    this.scream = null;
+  }
+};
+
+function floatGain(n) {
+  const el = document.createElement("span");
+  el.className = "gain";
+  el.textContent = "+" + n;
+  document.querySelector(".bars").appendChild(el);
+  setTimeout(() => el.remove(), 700);
+}
+function bump(n) {
+  if (n <= 0 || state.listed) return;
+  state.audacity = Math.min(100, state.audacity + n);
+  floatGain(n);
+  if (state.audacity >= 100 && !state.listingQueued) {
+    state.audacity = 100;
+    state.listingQueued = true;
+    clearTimeout(state.listTimer);
+    state.listTimer = setTimeout(() => showListing("care"), 650);
+  }
+}
+function setMood(mood, ms) {
+  state.mood = mood;
+  clearTimeout(state.moodTimer);
+  render();
+  if (!ms) return;
+  state.moodTimer = setTimeout(() => {
+    if (state.screaming || state.mood === "away" || state.mood !== mood) return;
+    state.mood = (state.audacity >= 78 || state.listed) ? "smug" : "idle";
+    render();
+  }, ms);
+}
+function canAct() {
+  if (!$("offer").hidden || !$("ad").hidden) return false;
+  if (state.mood === "away") {
+    say([LINES.away]);
+    render();
+    return false;
+  }
+  return true;
+}
+function touch() { state.lastInteract = Date.now(); }
+
+function feed() {
+  if (!canAct()) return;
+  audio.eat();
+  if (state.listed) { say(LINES.listed); setMood("eat", 1100); touch(); save(); return; }
+  const before = state.hunger;
+  const pool = before < 35 ? LINES.feedLow : before > 74 ? LINES.overfeed : LINES.feed;
+  state.hunger = Math.min(100, state.hunger + (before > 74 ? 10 : 26));
+  state.energy = Math.max(0, Math.min(100, state.energy + (before > 74 ? -2 : 4)));
+  state.feeds += 1;
+  say(pool);
+  bump(before > 74 ? 9 : 6);
+  setMood("eat", 1200);
+  touch();
+  save();
+}
+function pet() {
+  if (!canAct()) return;
+  audio.pet();
+  if (state.listed) { say(LINES.listed); setMood("petting", 900); touch(); save(); return; }
+  state.pets += 1;
+  state.hunger = Math.max(0, state.hunger - 1);
+  state.energy = Math.min(100, state.energy + 2);
+  const fourth = state.pets % 4 === 0;
+  say(fourth ? LINES.petFourth : LINES.pet);
+  bump(fourth ? 8 : 5);
+  setMood("petting", 900);
+  touch();
+  save();
+}
+function work() {
+  if (!canAct()) return;
+  audio.work();
+  if (state.listed) { say(LINES.listed); setMood("work", 1200); touch(); save(); return; }
+  if (state.energy < 18) {
+    say(LINES.workNo);
+    bump(3);
+    setMood("smug", 1100);
+    touch();
+    save();
+    return;
+  }
+  state.works += 1;
+  state.energy = Math.max(0, state.energy - 14);
+  state.hunger = Math.max(0, state.hunger - 6);
+  say(LINES.work);
+  bump(4);
+  setMood("work", 1300);
+  touch();
+  save();
+}
+
+let screamRaf = 0;
+function startScream() {
+  if (state.screaming || state.mood === "away") return;
+  if (!$("offer").hidden || !$("ad").hidden) return;
+  state.screaming = true;
+  state.screamStart = performance.now();
+  state.liveDb = 0;
+  state.mood = "scream";
+  audio.startScream();
+  screenEl.classList.add("shaking");
+  render();
+  screamRaf = requestAnimationFrame(screamFrame);
+}
+function screamFrame(now) {
+  if (!state.screaming) return;
+  const db = Math.min(120, (now - state.screamStart) / 32);
+  state.liveDb = db;
+  const letters = Math.max(1, Math.min(18, Math.floor(db / 6)));
+  speechEl.textContent = "А".repeat(letters) + "\n" + formatDb(db) + " дБ";
+  screamBtn.querySelector(".scream-label").textContent = formatDb(db) + " дБ";
+  audio.setScreamPitch(db);
+  screamRaf = requestAnimationFrame(screamFrame);
+}
+function endScream() {
+  if (!state.screaming) return;
+  state.screaming = false;
+  cancelAnimationFrame(screamRaf);
+  audio.stopScream();
+  screenEl.classList.remove("shaking");
+  const db = state.liveDb;
+  screamBtn.querySelector(".scream-label").textContent = "поорать";
+  if (db < 8) {
+    state.speech = "даже не начинал.";
+    state.mood = state.audacity >= 78 ? "smug" : "idle";
+    render();
+    return;
+  }
+  state.maxDb = Math.max(state.maxDb, db);
+  state.energy = Math.max(0, state.energy - db / 10);
+  state.speech = formatDb(db) + " дБ\n" + verdict(db);
+  bump(db >= 57 ? 6 : 2);
+  state.mood = "scream";
+  touch();
+  render();
+  save();
+  setTimeout(() => {
+    if (!state.screaming && state.mood === "scream") {
+      state.mood = (state.audacity >= 78 || state.listed) ? "smug" : "idle";
+      render();
+    }
+  }, 1100);
+}
+
+function goAway() {
+  if (state.listed || state.listingQueued || state.mood === "away") return;
+  if (state.screaming) endScream();
+  clearTimeout(state.moodTimer);
+  state.mood = "away";
+  state.speech = "всё, я на собес. это не драма, это карьерный рост.";
+  render();
+  save();
+}
+
+function showListing(reason) {
+  const first = !state.listed;
+  state.listed = true;
+  state.listingQueued = false;
+  state.reason = reason || state.reason || "care";
+  state.mood = "smug";
+  if (first) state.speech = "торг уместен, но он не согласен.";
+  if (state.reason === "spite") {
+    $("adTitle").textContent = "Нахал, самовывоз, характер сюрприз";
+    $("adDesc").textContent = "Хозяин не подписал оффер. Отдам даром, пока не передумал. Характер золотой — это он сам о себе написал. Орёт в ответ, в потоке просит кофе, к рукам приучен формально.";
+    $("adNote").textContent = "Самовывоз с лифта. Торг уместен, но он не согласен.";
+  } else {
+    $("adTitle").textContent = "Нахал, почти ручной";
+    $("adDesc").textContent = "Характер золотой. Ест печеньки, орёт в ответ, в потоке просит кофе. Приучен к рукам: руки потом жалеют. Живёт в декабре, отпуск от благодарности круглый год.";
+    $("adNote").textContent = "Самовывоз. Торг уместен, но он не согласен.";
+  }
+  $("reply").hidden = true;
+  $("ad").hidden = false;
+  document.body.style.overflow = "hidden";
+  if (first) {
+    confetti();
+    audio.jingle();
+  }
+  render();
+  save();
+}
+function closeAd() {
+  $("ad").hidden = true;
+  document.body.style.overflow = "";
+  render();
+}
+function confetti() {
+  const layer = document.createElement("div");
+  layer.className = "confetti";
+  layer.style.cssText = "position:fixed;inset:0;pointer-events:none;z-index:30;overflow:hidden";
+  for (let i = 0; i < 32; i++) {
+    const p = document.createElement("i");
+    p.style.cssText = `position:absolute;top:-12px;left:${Math.random() * 100}%;width:8px;height:12px;background:${i % 2 ? "#d6ff4a" : "#ff5a7a"};animation:fall 1.15s ease-in forwards;animation-delay:${Math.random() * .15}s`;
+    layer.appendChild(p);
+  }
+  if (!document.getElementById("fallStyle")) {
+    const st = document.createElement("style");
+    st.id = "fallStyle";
+    st.textContent = "@keyframes fall{to{transform:translateY(100vh) rotate(180deg);opacity:.2}}";
+    document.head.appendChild(st);
+  }
+  document.body.appendChild(layer);
+  setTimeout(() => layer.remove(), 1500);
+}
+
+function render() {
+  const aud = Math.round(state.audacity);
+  const hunger = Math.round(state.hunger);
+  const energy = Math.round(state.energy);
+  $("audPct").textContent = aud + "%";
+  $("audFill").style.width = aud + "%";
+  $("hungerPct").textContent = hunger + "%";
+  $("energyPct").textContent = energy + "%";
+  $("hungerFill").style.width = hunger + "%";
+  $("energyFill").style.width = energy + "%";
+  $("hungerFill").classList.toggle("low", hunger < 30);
+  document.querySelectorAll(".leds i").forEach((led, i) => {
+    const on = i < Math.round(aud / 10);
+    led.classList.toggle("on", on);
+    led.classList.toggle("hot", on && aud >= 70);
+  });
+  document.querySelectorAll(".pet").forEach((el) => {
+    if (el.dataset.mood === state.mood) return;
+    el.dataset.mood = state.mood;
+    el.className = "pet " + state.mood;
+  });
+  if (!state.screaming && speechEl.textContent !== state.speech) speechEl.textContent = state.speech;
+  const away = state.mood === "away";
+  $("cushion").hidden = !away;
+  $("shadow").hidden = away;
+  $("pet").hidden = false;
+  $("waitBtn").hidden = !away;
+  $("openAd").hidden = !state.listed || !$("ad").hidden;
+  ["feedBtn", "petBtn", "screamBtn", "workBtn"].forEach((id) => { $(id).disabled = away; });
+  const warn = $("warn");
+  if (away) { warn.hidden = false; warn.className = "warn bad"; warn.textContent = "на собесе · оффер ждёт у лифта"; }
+  else if (!state.listed && hunger < 30) { warn.hidden = false; warn.className = "warn bad"; warn.textContent = "голоден · уже смотрит вакансии"; }
+  else if (!state.listed && energy < 22) { warn.hidden = false; warn.className = "warn bad"; warn.textContent = "просит кофе, не задачи"; }
+  else if (aud >= 78) { warn.hidden = false; warn.className = "warn"; warn.textContent = state.listed ? "в выдаче · характер при нём" : "его портят заботой"; }
+  else warn.hidden = true;
+
+  $("petPanel").hidden = state.mode !== "pet";
+  $("wrapPanel").hidden = state.mode !== "wrap";
+  $("wrapTitle").textContent = state.popped >= 25
+    ? "2026 год официально обезврежен."
+    : "Лопнуто: " + state.popped + " из 25";
+  $("modeBtn").textContent = state.mode === "wrap"
+    ? "назад к нахалу"
+    : "лопать пупырку · " + state.popped + "/25";
+  $("modeBtn").classList.toggle("on", state.mode === "wrap");
+
+  const screamDone = state.maxDb >= 57;
+  const bubblesDone = state.popped >= 25;
+  const petDone = state.pets >= 8;
+  const workDone = state.works >= 3;
+  document.querySelector('[data-q="scream"]').classList.toggle("done", screamDone);
+  document.querySelector('[data-q="bubbles"]').classList.toggle("done", bubblesDone);
+  document.querySelector('[data-q="pet"]').classList.toggle("done", petDone);
+  document.querySelector('[data-q="work"]').classList.toggle("done", workDone);
+  document.querySelector('[data-q="list"]').classList.toggle("done", state.listed);
+  $("qScream").textContent = state.maxDb > 0 ? formatDb(state.maxDb) + " дБ" : "ещё не орал";
+  $("qBubbles").textContent = state.popped + " из 25";
+  $("qPet").textContent = Math.min(state.pets, 8) + " из 8";
+  $("qWork").textContent = Math.min(state.works, 3) + " из 3";
+  $("qList").textContent = state.listed ? "сдался в хорошие руки" : "наглость " + aud + "%";
+  $("allDone").hidden = !(screamDone && bubblesDone && petDone && workDone && state.listed);
+  document.title = "Нахалыч · наглость " + aud + "%";
+
+  const mute = $("muteBtn");
+  mute.textContent = audio.muted ? "включить звук" : "выключить звук";
+  mute.setAttribute("aria-pressed", audio.muted ? "true" : "false");
+}
+
+function save() {
+  const data = { ...state, screaming: false, at: Date.now() };
+  if (["eat", "petting", "scream", "work"].includes(data.mood)) {
+    data.mood = data.audacity >= 78 || data.listed ? "smug" : "idle";
+  }
+  try { localStorage.setItem(SAVE_KEY, JSON.stringify(data)); } catch (e) {}
+}
+function load() {
+  try {
+    const raw = localStorage.getItem(SAVE_KEY);
+    if (!raw) return;
+    const data = JSON.parse(raw);
+    if (!data || !Array.isArray(data.bubbles) || data.bubbles.length !== 25) return;
+    state = { ...fresh(), ...data, screaming: false, listingQueued: false };
+    state.popped = state.bubbles.filter(Boolean).length;
+    const elapsed = data.at ? Math.min(600, (Date.now() - data.at) / 1000) : 0;
+    if (elapsed > 2 && !state.listed && state.mood !== "away") {
+      state.hunger = Math.max(0, state.hunger - elapsed * 0.38);
+      state.energy = Math.max(0, state.energy - elapsed * 0.2);
+      if (state.hunger <= 10) {
+        state.mood = "away";
+        state.speech = "ты где был? я уже на собесе. оффер на столе.";
+      }
+    }
+  } catch (e) { state = fresh(); }
+}
+
+function resultText() {
+  const url = location.protocol === "file:" ? "" : location.href;
+  return [
+    "Нахалыч — тамагочи, которого портит забота.",
+    url,
+    "Ор: " + formatDb(state.maxDb) + " дБ",
+    "Поглажено: " + state.pets,
+    "Пупырка: " + state.popped + " из 25",
+    "В потоке: " + state.works,
+    "Наглость: " + Math.round(state.audacity) + "%",
+    state.listed
+      ? "Объявление: 0 ₽. Торг уместен, но он не согласен."
+      : "Объявление: ещё держится."
+  ].filter(Boolean).join("\n");
+}
+
+function setupBubbles() {
+  const grid = $("wrapGrid");
+  for (let i = 0; i < 25; i++) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "bubble" + (state.bubbles[i] ? " popped" : "");
+    b.setAttribute("aria-label", "пупырка " + (i + 1));
+    b.addEventListener("click", () => {
+      if (state.bubbles[i]) return;
+      state.bubbles[i] = true;
+      state.popped += 1;
+      b.classList.add("popped");
+      audio.pop(i);
+      touch();
+      if (state.popped >= 25 && !state.bubbleBonus) {
+        state.bubbleBonus = true;
+        say(["2026 год официально обезврежен."]);
+        bump(8);
+      }
+      render();
+      save();
+    });
+    grid.appendChild(b);
+  }
+}
+
+$("feedBtn").addEventListener("click", feed);
+$("petBtn").addEventListener("click", pet);
+$("workBtn").addEventListener("click", work);
+screamBtn.addEventListener("pointerdown", (e) => {
+  e.preventDefault();
+  try { screamBtn.setPointerCapture(e.pointerId); } catch (err) {}
+  startScream();
+});
+screamBtn.addEventListener("pointerup", endScream);
+screamBtn.addEventListener("pointercancel", endScream);
+screamBtn.addEventListener("contextmenu", (e) => e.preventDefault());
+window.addEventListener("pointerup", endScream);
+window.addEventListener("keydown", (e) => {
+  if (e.code === "Space") {
+    e.preventDefault();
+    if (!e.repeat) startScream();
+    return;
+  }
+  if (e.key === "Escape") { closeAd(); $("offer").hidden = true; document.body.style.overflow = ""; return; }
+  if (e.repeat || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.key === "1") feed();
+  if (e.key === "2") pet();
+  if (e.key === "3") work();
+  if (e.key === "4") $("modeBtn").click();
+});
+window.addEventListener("keyup", (e) => { if (e.code === "Space") endScream(); });
+
+$("modeBtn").addEventListener("click", () => {
+  state.mode = state.mode === "pet" ? "wrap" : "pet";
+  render();
+  save();
+});
+$("waitBtn").addEventListener("click", () => {
+  $("waitBtn").disabled = true;
+  state.speech = "лифт едет. он смотрит на себя в зеркало.";
+  render();
+  setTimeout(() => {
+    $("waitBtn").disabled = false;
+    $("offer").hidden = false;
+    document.body.style.overflow = "hidden";
+  }, 1100);
+});
+$("accept").addEventListener("click", () => {
+  $("offer").hidden = true;
+  document.body.style.overflow = "";
+  state.hunger = 80;
+  state.energy = 66;
+  state.mood = "smug";
+  state.speech = "оффер принят. печеньку. худи не трогать. и не смотри так.";
+  bump(10);
+  touch();
+  render();
+  save();
+});
+$("reject").addEventListener("click", () => {
+  $("offer").hidden = true;
+  showListing("spite");
+});
+$("openAd").addEventListener("click", () => showListing(state.reason || "care"));
+$("foldBtn").addEventListener("click", closeAd);
+$("ad").addEventListener("click", (e) => { if (e.target === $("ad")) closeAd(); });
+$("phoneBtn").addEventListener("click", () => {
+  $("reply").hidden = false;
+  $("reply").textContent = "номер скрыт. говорит, что это он вас собеседует.";
+});
+$("writeBtn").addEventListener("click", () => {
+  $("reply").hidden = false;
+  $("reply").textContent = "Нахалыч: занят. если печенька — оставь у двери.";
+});
+$("copyBtn").addEventListener("click", async () => {
+  const text = resultText();
+  try {
+    await navigator.clipboard.writeText(text);
+  } catch (e) {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand("copy");
+    ta.remove();
+  }
+  $("copyBtn").textContent = "скопировано";
+  setTimeout(() => { $("copyBtn").textContent = "скопировать итог"; }, 1400);
+});
+$("muteBtn").addEventListener("click", () => {
+  audio.muted = !audio.muted;
+  localStorage.setItem(MUTE_KEY, audio.muted ? "1" : "0");
+  if (audio.muted) audio.stopScream();
+  render();
+});
+let resetArm = false;
+$("resetBtn").addEventListener("click", () => {
+  if (!resetArm) {
+    resetArm = true;
+    $("resetBtn").textContent = "точно сбросить?";
+    setTimeout(() => { resetArm = false; $("resetBtn").textContent = "завести заново"; }, 2200);
+    return;
+  }
+  localStorage.removeItem(SAVE_KEY);
+  location.reload();
+});
+
+setInterval(() => {
+  if (document.hidden || state.screaming || state.listed || state.mood === "away" || state.listingQueued) return;
+  state.hunger = Math.max(0, state.hunger - 0.38);
+  state.energy = Math.max(0, state.energy - 0.2);
+  const now = Date.now();
+  if (now - state.lastMutter > 12000 && now - state.lastInteract > 8000 && (state.mood === "idle" || state.mood === "smug")) {
+    state.lastMutter = now;
+    say(state.hunger < 32 ? LINES.hungry : LINES.idle);
+  }
+  if (state.hunger <= 10) goAway();
+  render();
+}, 1000);
+
+setInterval(() => {
+  if (!["idle", "smug"].includes(state.mood) || state.screaming) return;
+  document.querySelectorAll(".pet").forEach((el) => {
+    el.classList.add("blink");
+    setTimeout(() => el.classList.remove("blink"), 140);
+  });
+}, 3400);
+
+document.querySelectorAll("[data-pet], #pet, #petAd").forEach((el) => { el.innerHTML = petMarkup(); });
+load();
+setupBubbles();
+if (location.protocol === "file:") $("hostHint").hidden = false;
+render();
+</script>
+</body>
+</html>

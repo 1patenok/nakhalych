@@ -1,1 +1,5 @@
-# nakalych
+# Нахалыч
+
+```bash
+open index.html
+```
